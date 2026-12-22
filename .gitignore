@@ -1,0 +1,49 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+config.js
+
+# Personal data and run output
+chats.json
+rag_index.json
+workspace/
+.citrusdesk/
+.tangerine/
+runs/
+
+# Model weights
+/models/
+# model weights anywhere else
+*.gguf
+*.safetensors
+*.gguf
+*.safetensors
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.hypothesis/
+.ruff_cache/
+
+# Node (canvas editor)
+node_modules/
+dist/
+build/
+
+# Local tooling
+/handoff/
+/CLAUDE.md
+/AGENTS.md
+.claude/
+.vscode/
+.idea/
+graphify-out/
+
+# OS
+Thumbs.db
+.DS_Store

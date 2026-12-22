@@ -1,0 +1,51 @@
+# CitrusDesk risk rules.
+# Fixed rules decide the score. An LLM may raise a score later, never lower it.
+# Score = the highest factor weight + a third of the other factor weights, capped at 100.
+# Edit weights here; the command lists are in rules.py next to the logic that uses them.
+
+[levels]          # a score at or above this value has this level
+medium = 25
+high = 50
+critical = 75
+
+[weights]
+helper_down        = 60   # the parser helper is down or timed out
+unparseable        = 60   # PowerShell can't parse the command
+dynamic_invoke     = 50   # & $variable, & (expression): can't tell what runs
+unknown_command    = 20   # not a known cmdlet, function or program
+unsigned_program   = 30   # program without a valid signature
+program_not_found  = 25
+elevation          = 70   # Start-Process -Verb RunAs, runas, sudo
+system_path_write  = 60   # write or delete under C:\Windows, Program Files, HKLM
+write_inside       = 5    # write inside the workspace folder
+write_outside      = 40   # write outside the workspace folder (or to an unknown place)
+delete_inside      = 15
+delete_outside     = 45
+recursive_delete   = 10   # added on top of a delete inside the folder
+recursive_delete_outside = 65  # whole folders outside the workspace folder
+registry_user      = 25   # HKCU writes
+registry_machine   = 60   # HKLM writes
+download           = 30
+download_then_run  = 90
+string_execution   = 50   # Invoke-Expression, [ScriptBlock]::Create, Add-Type
+assembly_load      = 70   # [Reflection.Assembly]::Load
+encoded_command    = 60   # -EncodedCommand, FromBase64String
+hidden_window      = 30   # -WindowStyle Hidden and similar stealth flags
+nested_shell       = 35   # cmd /c, powershell -Command, wsl, bash
+lolbin             = 70   # mshta, rundll32, regsvr32, installutil ...
+persistence        = 75   # scheduled tasks, services, Run keys, Startup folder
+security_settings  = 85   # Defender, firewall, UAC, boot settings
+execution_policy   = 50   # Set-ExecutionPolicy (Process scope scores lower)
+execution_policy_process = 15
+credentials        = 80   # credential stores, browser data, SSH keys, SAM
+accounts           = 75   # creating users, adding to Administrators
+network_listener   = 50
+upload             = 45   # sending data out: POST bodies, files, mail, scp, ftp
+git_push           = 20
+git_force_push     = 45
+destructive_system = 95   # format, diskpart, delete shadow copies, clear event logs
+shutdown           = 40
+stop_process       = 15
+stop_critical_process = 60
+package_install    = 30
+runs_code          = 25   # python app.py, node x.js: the score can't see what the code does

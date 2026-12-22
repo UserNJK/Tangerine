@@ -1,0 +1,41 @@
+{
+  "note": "Made-up data for building and testing the page. The papers do not exist.",
+  "services": [
+    {"id": "arxiv", "label": "arXiv", "state": "ready", "hint": ""},
+    {"id": "crossref", "label": "Crossref", "state": "ready", "hint": ""},
+    {"id": "openalex", "label": "OpenAlex", "state": "off", "hint": "Needs a free key. Save it with: citrusdesk credential set openalex"},
+    {"id": "web", "label": "Web search", "state": "off", "hint": "Not set up yet."}
+  ],
+  "events": [
+    {"type": "stage", "stage": "plan", "detail": "Splitting the question", "done": null, "total": null},
+    {"type": "questions", "items": ["What is measured?", "How reliable is it?"]},
+    {"type": "stage", "stage": "search", "detail": "arXiv: What is measured?", "done": 1, "total": 4},
+    {"type": "source", "source": {"n": 1, "kind": "paper", "title": "Example paper A", "authors": ["A. Example", "B. Example"], "year": 2024, "venue": "Example Journal", "url": "https://example.org/a", "doi": "10.0000/example.a", "passage": "The example method was measured on three example tasks."}},
+    {"type": "source", "source": {"n": 2, "kind": "paper", "title": "Example paper B with a much longer title that has to wrap onto a second line in a narrow panel", "authors": ["C. Example"], "year": null, "venue": null, "url": "https://example.org/b", "doi": null, "passage": "Results changed when the example task was repeated. <b>This is plain text, not HTML.</b>"}},
+    {"type": "stage", "stage": "write", "detail": "Writing the draft", "done": null, "total": null},
+    {"type": "text", "text": "The example method was measured on three tasks [1]. "},
+    {"type": "text", "text": "Its results are stable [2]."},
+    {"type": "stage", "stage": "check", "detail": "Checking claims against sources", "done": 1, "total": 3},
+    {"type": "stage", "stage": "gap", "detail": "Searching again for 1 claim", "done": null, "total": null}
+  ],
+  "report": {
+    "id": "0123456789ab", "title": "How reliable is the example method?", "mode": "deep", "status": "done",
+    "created": 1798000000, "updated": 1798000300,
+    "turns": [{
+      "question": "How reliable is the example method?",
+      "blocks": [
+        {"type": "heading", "text": "What was measured"},
+        {"type": "paragraph", "claims": [
+          {"text": "The example method was measured on three tasks.", "cites": [1], "mark": "weak", "why": "Only one source says this."},
+          {"text": "Results changed when a task was repeated.", "cites": [1, 2], "mark": "supported", "why": ""},
+          {"text": "Its results are stable.", "cites": [2], "mark": "unsupported", "why": "The cited passage says the results changed."}
+        ]}
+      ],
+      "notes": ["OpenAlex was off, so it was not searched."]
+    }],
+    "sources": [
+      {"n": 1, "kind": "paper", "title": "Example paper A", "authors": ["A. Example", "B. Example"], "year": 2024, "venue": "Example Journal", "url": "https://example.org/a", "doi": "10.0000/example.a", "passage": "The example method was measured on three example tasks."},
+      {"n": 2, "kind": "paper", "title": "Example paper B with a much longer title that has to wrap onto a second line in a narrow panel", "authors": ["C. Example"], "year": null, "venue": null, "url": "https://example.org/b", "doi": null, "passage": "Results changed when the example task was repeated. <b>This is plain text, not HTML.</b>"}
+    ]
+  }
+}

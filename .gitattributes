@@ -1,0 +1,3 @@
+# The UI build is compared byte for byte in CI, so keep its source and output LF everywhere.
+ui/** text eol=lf
+citrusdesk/app/ui/** text eol=lf

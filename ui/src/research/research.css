@@ -1,0 +1,81 @@
+.canvas-view:not([hidden]), .research:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.research {
+  --measure: 72ch;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.research :focus-visible {outline: 2px solid var(--accent); outline-offset: 2px}
+.research-row {display: flex; align-items: center; gap: .75rem; flex-wrap: wrap}
+.research-bar {padding: .55rem 1rem; border-bottom: 1px solid var(--line); min-height: 2.3rem}
+.research-bar h2, .services h3 {margin: 0; font-size: 1.05rem; margin-right: auto}
+.research-scroll {overflow: auto; flex: 1; min-width: 0; scrollbar-gutter: stable}
+.research .research-scroll:focus-visible {outline-offset: -2px}
+.research-intro {max-width: var(--measure); padding: clamp(1rem, 6vh, 4rem) 2rem 2rem; margin: auto; font-size: 1.1rem}
+.research-intro h2 {font-size: 1.65rem; line-height: 1.3; font-weight: 600}
+.services {margin-top: 2rem; font-size: 1rem}
+.services .research-row {margin-bottom: .8rem}
+.services .service {display: grid; grid-template-columns: minmax(7rem, 1fr) 7rem 3fr; gap: .65rem; padding: .7rem 0}
+.composer {border-top: 1px solid var(--line); padding: .85rem max(1.5rem, (100% - 80ch) / 2)}
+.composer textarea {width: 100%; box-sizing: border-box; padding: .6rem .8rem; resize: vertical; max-height: 20vh; min-height: 3.5rem; font-size: 1.08rem}
+.composer button {margin-left: auto; min-width: 6rem}
+.composer p {margin: 0 0 .6rem; max-height: 12vh; overflow: auto}
+.research-body {display: flex; flex: 1; min-height: 0}
+.research-scroll {overflow-anchor: none}
+.reading {margin: 0 auto; padding: 1.6rem clamp(1.25rem, 3vw, 4rem); max-width: var(--measure); font-size: 1.12rem; line-height: 1.7}
+.turn h2 {font-size: 1.45rem; line-height: 1.35; font-weight: 600; white-space: pre-wrap}
+.turn h3 {font-size: 1.18rem; margin: 1.5rem 0 .65rem}
+.draft {white-space: pre-wrap}
+.evidence {width: clamp(300px, 33vw, 480px); box-sizing: border-box; background: var(--soft); border-left: 1px solid var(--line); min-height: 0}
+.evidence h3 {font-size: 1rem; margin: .5rem 0}
+.evidence ol {padding-left: 1.4rem; margin: .5rem 0 1.5rem}
+.evidence li {margin: .35rem 0}
+.source-scroll > p:first-child {border-left: 3px solid var(--accent); padding-left: .75rem}
+.progress span {display: inline-block; animation: arrive .18s}
+.progress {font-variant-numeric: tabular-nums; font-weight: 600}
+.research .source-scroll:focus-visible {outline-offset: -2px}
+.source-scroll {height: 100%; box-sizing: border-box; padding: 1rem 1.25rem; overflow: auto; scrollbar-gutter: stable}
+.source-item {display: block; background: transparent; width: 100%; text-align: left; padding: .85rem .4rem; border: 0; border-radius: 0; border-top: 1px solid var(--line); line-height: 1.45; animation: arrive .18s}
+.source-item strong {font-weight: 600}
+.metadata {display: grid; font-size: .92rem; gap: .15rem; margin-top: .35rem}
+.passage h3 {margin: 1rem 0 .5rem; font-size: 1.1rem}
+.passage h4 {font-size: 1rem; margin-bottom: .5rem}
+.passage blockquote {white-space: pre-wrap; margin: 0 0 1.25rem; border-left: 3px solid var(--accent); padding-left: .9rem; font-size: 1.07rem; line-height: 1.65}
+.claims {margin: .6rem 0 1.1rem}
+.claim {white-space: pre-wrap}
+.examining {background: light-dark(#fff0de,#513420); box-decoration-break: clone}
+.cite {font-size: .8rem; font-weight: 600; min-width: 1.6rem; line-height: 1.5; padding: 0 .25rem; margin-left: .25rem; vertical-align: .12em; background: var(--soft); border-radius: 4px}
+.cite[aria-pressed=true] {background: var(--accent); color: #201408}
+.mark {display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 .4rem; font-size: .98rem; margin: .25rem 0 .7rem; line-height: 1.55; white-space: normal}
+.mark svg {align-self: flex-start; margin-top: .18rem}
+.mark span {flex: 1; min-width: 12rem}
+.reports {width: min(38rem, 80vw); max-height: 72vh; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem; overflow: auto}
+.reports::backdrop {background: rgba(0,0,0,.35)}
+.reports h2 {font-size: 1.25rem; margin-right: auto}
+.reports input {width: 100%; box-sizing: border-box; margin: 1rem 0; padding: .55rem}
+.report-item {display: grid; text-align: left; width: 100%; gap: .25rem; padding: .8rem; border: 0; border-top: 1px solid var(--line); border-radius: 0}
+.turn + .turn {margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line)}
+.turn:last-child {min-height: 30vh}
+.reports textarea {width: 100%; box-sizing: border-box; resize: vertical; max-height: 36vh}
+.draft-label {display: block; position: sticky; top: 0; background: var(--paper); padding: .35rem 0; z-index: 1}
+.draft:empty {display: none}
+.pending-turn {scroll-margin-top: 1rem}
+.library {display: flex; align-items: center; gap: .65rem; flex-wrap: wrap}
+.service .library {grid-column: 3; justify-self: start}
+.parts {display: flex; gap: .3rem; margin-right: auto}
+.parts [aria-pressed=true] {border-color: var(--accent); font-weight: 600}
+.phases {width: 17rem; flex: none; box-sizing: border-box; overflow: auto; padding: 1rem; background: var(--soft); border-right: 1px solid var(--line); display: grid; gap: .35rem; align-content: start}
+.phases button {display: flex; justify-content: space-between; gap: .5rem; text-align: left}
+.phases .primary {justify-content: center; margin-top: .6rem}
+.phases [aria-current] {border-color: var(--accent)}
+.paper-form {display: grid; gap: 1rem; font-size: 1rem}
+.paper-form label:not(.skill) {display: grid; gap: .3rem}
+.paper-form textarea, .paper-form input:not([type=checkbox]) {width: 100%; box-sizing: border-box; resize: vertical; padding: .5rem .65rem}
+.paper-form .research-row input {flex: 1; min-width: 9rem; width: auto}
+.paper-form fieldset {border: 1px solid var(--line); border-radius: 6px; padding: .8rem; display: grid; gap: .6rem; min-width: 0}
+.skill {display: flex; gap: .6rem; align-items: baseline}
+.reading .research-row h2 {margin-right: auto}

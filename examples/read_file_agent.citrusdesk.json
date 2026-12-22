@@ -1,0 +1,163 @@
+{
+  "schema": "citrusdesk.graph/v1",
+  "graph": {
+    "id": "read_file_agent",
+    "recursion_limit": 40
+  },
+  "containers": [
+    {
+      "id": "agent1",
+      "type": "agent",
+      "v": 1,
+      "config": {
+        "system_prompt": "You are a helpful assistant. Use the read_notes tool to read files in the workspace folder before answering questions about them. Answer in one short sentence."
+      }
+    },
+    {
+      "id": "chat_in",
+      "type": "io.chat_input",
+      "v": 1,
+      "config": {}
+    },
+    {
+      "id": "llm",
+      "type": "model.chat",
+      "v": 1,
+      "config": {
+        "temperature": 0.0
+      }
+    },
+    {
+      "id": "read_notes",
+      "type": "data.file_read",
+      "v": 1,
+      "config": {}
+    },
+    {
+      "id": "view",
+      "type": "debug.output_viewer",
+      "v": 1,
+      "config": {
+        "title": "Answer"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "kind": "data",
+      "from": [
+        "agent1",
+        "output"
+      ],
+      "to": [
+        "view",
+        "value"
+      ]
+    },
+    {
+      "kind": "data",
+      "from": [
+        "chat_in",
+        "message"
+      ],
+      "to": [
+        "agent1",
+        "input"
+      ]
+    },
+    {
+      "kind": "flow",
+      "from": [
+        "__start__",
+        "out"
+      ],
+      "to": [
+        "chat_in",
+        "in"
+      ]
+    },
+    {
+      "kind": "flow",
+      "from": [
+        "agent1",
+        "out"
+      ],
+      "to": [
+        "view",
+        "in"
+      ]
+    },
+    {
+      "kind": "flow",
+      "from": [
+        "chat_in",
+        "out"
+      ],
+      "to": [
+        "agent1",
+        "in"
+      ]
+    },
+    {
+      "kind": "slot",
+      "from": [
+        "llm",
+        "model"
+      ],
+      "to": [
+        "agent1",
+        "model"
+      ]
+    },
+    {
+      "kind": "slot",
+      "from": [
+        "read_notes",
+        "tools"
+      ],
+      "to": [
+        "agent1",
+        "tools"
+      ]
+    }
+  ],
+  "code": {},
+  "ui": {
+    "pos": {
+      "__end__": [
+        1000,
+        0
+      ],
+      "__start__": [
+        0,
+        0
+      ],
+      "agent1": [
+        440,
+        0
+      ],
+      "chat_in": [
+        160,
+        0
+      ],
+      "llm": [
+        160,
+        220
+      ],
+      "read_notes": [
+        160,
+        400
+      ],
+      "view": [
+        720,
+        0
+      ]
+    },
+    "collapsed": [],
+    "viewport": [
+      30.0,
+      60.0,
+      0.85
+    ]
+  }
+}

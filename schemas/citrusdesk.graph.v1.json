@@ -1,0 +1,975 @@
+{
+  "containers": {
+    "agent": {
+      "code_fields": [],
+      "config": {
+        "additionalProperties": false,
+        "description": "An LLM + tools loop. Model, memory and tools attach by slot edges, never by config.",
+        "properties": {
+          "max_steps": {
+            "default": 16,
+            "minimum": 1,
+            "title": "Max Steps",
+            "type": "integer"
+          },
+          "system_prompt": {
+            "default": "",
+            "title": "System Prompt",
+            "type": "string"
+          }
+        },
+        "title": "Agent",
+        "type": "object"
+      },
+      "dsl_name": "Agent",
+      "risk_class": "read",
+      "role": "node",
+      "version": 1
+    },
+    "agent.prompt_template": {
+      "code_fields": [],
+      "config": {
+        "additionalProperties": false,
+        "description": "Fills `{var}` placeholders. One input port per variable.",
+        "properties": {
+          "template": {
+            "default": "",
+            "title": "Template",
+            "type": "string"
+          }
+        },
+        "title": "PromptTemplate",
+        "type": "object"
+      },
+      "dsl_name": "PromptTemplate",
+      "risk_class": "read",
+      "role": "node",
+      "version": 1
+    },
+    "api.http": {
+      "code_fields": [],
+      "config": {
+        "additionalProperties": false,
+        "description": "Any REST call. Secrets come from a named credential, never from config.",
+        "properties": {
+          "auth": {
+            "default": "none",
+            "enum": [
+              "none",
+              "api_key",
+              "bearer",
+              "basic",
+              "oauth2"
+            ],
+            "title": "Auth",
+            "type": "string"
+          },
+          "credential": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Credential"
+          },
+          "headers": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "default": {},
+            "title": "Headers",
+            "type": "object"
+          },
+          "method": {
+            "default": "GET",
+            "enum": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ],
+            "title": "Method",
+            "type": "string"
+          },
+          "url": {
+            "default": "",
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "title": "HTTPRequest",
+        "type": "object"
+      },
+      "dsl_name": "HTTPRequest",
+      "risk_class": "network",
+      "role": "both",
+      "version": 1
+    },
+    "code.python": {
+      "code_fields": [
+        "code"
+      ],
+      "config": {
+        "additionalProperties": false,
+        "description": "Runs one @g.code function. Always goes through the risk gate.",
+        "properties": {
+          "code": {
+            "default": "",
+            "title": "Code",
+            "type": "string"
+          },
+          "inputs": {
+            "default": [
+              "value"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "title": "Inputs",
+            "type": "array"
+          },
+          "outputs": {
+            "default": [
+              "result"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "title": "Outputs",
+            "type": "array"
+          }
+        },
+        "title": "Python",
+        "type": "object"
+      },
+      "dsl_name": "Python",
+      "risk_class": "exec",
+      "role": "both",
+      "version": 1
+    },
+    "data.file_read": {
+      "code_fields": [],
+      "config": {
+        "additionalProperties": false,
+        "description": "Reads a file inside the workspace folder.",
+        "properties": {
+          "path": {
+            "default": "",
+            "title": "Path",
+            "type": "string"
+          }
+        },
+        "title": "FileRead",
+        "type": "object"
+      },
+      "dsl_name": "FileRead",
+      "risk_class": "read",
+      "role": "both",
+      "version": 1
+    },
+    "data.file_write": {
+      "code_fields": [],
+      "config": {
+        "additionalProperties": false,
+        "description": "Writes a file inside the workspace folder. Outside the folder is blocked.",
+        "properties": {
+          "mode": {
+            "default": "overwrite",
+            "enum": [
+              "overwrite",
+              "append"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "path": {
+            "default": "",
+            "title": "Path",
+            "type": "string"
+          }
+        },
+        "title": "FileWrite",
+        "type": "object"
+      },
+      "dsl_name": "FileWrite",
+      "risk_class": "write",
+      "role": "both",
+      "version": 1
+    },
+    "data.vector_store": {
+      "code_fields": [],
+      "config": {
+        "additionalProperties": false,
+        "description": "A local vector store: insert documents, query by text.\n\nv2: new default backend \"local\" (a JSON file in the workspace, no extra install).",
+        "properties": {
+          "backend": {
+            "default": "local",
+            "enum": [
+              "local",
+              "lancedb",
+              "chroma",
+              "qdrant"
+            ],
+            "title": "Backend",
+            "type": "string"
+          },
+          "collection": {
+            "default": "default",
+            "title": "Collection",
+            "type": "string"
+          },
+          "embedding_model": {
+            "default": "nomic-embed-text",
+            "title": "Embedding Model",
+            "type": "string"
+          },
+          "top_k": {
+            "default": 4,
+            "minimum": 1,
+            "title": "Top K",
+            "type": "integer"
+          }
+        },
+        "title": "VectorStore",
+        "type": "object"
+      },
+      "dsl_name": "VectorStore",
+      "risk_class": "write",
+      "role": "both",
+      "version": 2
+    },
+    "debug.output_viewer": {
+      "code_fields": [],
+      "config": {
+        "additionalProperties": false,
+        "description": "Shows a value in the run view, and can pin it.",
+        "properties": {
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "title": "OutputViewer",
+        "type": "object"
+      },
+      "dsl_name": "OutputViewer",
+      "risk_class": "read",
+      "role": "node",
+      "version": 1
+    },
+    "flow.approval": {
+      "code_fields": [],
+      "config": {
+        "additionalProperties": false,
+        "description": "Pauses the run until a person approves, edits or rejects.",
+        "properties": {
+          "allow_edit": {
+            "default": true,
+            "title": "Allow Edit",
+            "type": "boolean"
+          },
+          "prompt": {
+            "default": "Approve?",
+            "title": "Prompt",
+            "type": "string"
+          }
+        },
+        "title": "HumanApproval",
+        "type": "object"
+      },
+      "dsl_name": "HumanApproval",
+      "risk_class": "read",
+      "role": "node",
+      "version": 1
+    },
+    "flow.join": {
+      "code_fields": [],
+      "config": {
+        "additionalProperties": false,
+        "description": "Waits until every flow edge into it has arrived, then continues once (fan-in).\n\nWithout a Join, a container with two flow inputs runs once per input.",
+        "properties": {},
+        "title": "Join",
+        "type": "object"
+      },
+      "dsl_name": "Join",
+      "risk_class": "read",
+      "role": "node",
+      "version": 1
+    },
+    "flow.loop": {
+      "code_fields": [
+        "until"
+      ],
+      "config": {
+        "additionalProperties": false,
+        "description": "Repeats its `body` until `until` returns True or `max_iterations` is hit, then `done`.",
+        "properties": {
+          "max_iterations": {
+            "default": 10,
+            "minimum": 1,
+            "title": "Max Iterations",
+            "type": "integer"
+          },
+          "until": {
+            "default": "",
+            "title": "Until",
+            "type": "string"
+          }
+        },
+        "title": "Loop",
+        "type": "object"
+      },
+      "dsl_name": "Loop",
+      "risk_class": "read",
+      "role": "node",
+      "version": 1
+    },
+    "flow.router": {
+      "code_fields": [
+        "code"
+      ],
+      "config": {
+        "$defs": {
+          "Branch": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "title": "Id",
+                "type": "string"
+              },
+              "label": {
+                "default": "",
+                "title": "Label",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "title": "Branch",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Picks one branch. `code` names a @g.code function that returns a branch ID.\n\nBranch IDs are stable; labels can change. Unmatched values go to `default`.",
+        "properties": {
+          "branches": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/Branch"
+            },
+            "title": "Branches",
+            "type": "array"
+          },
+          "code": {
+            "default": "",
+            "title": "Code",
+            "type": "string"
+          }
+        },
+        "title": "Router",
+        "type": "object"
+      },
+      "dsl_name": "Router",
+      "risk_class": "read",
+      "role": "node",
+      "version": 1
+    },
+    "io.chat_input": {
+      "code_fields": [],
+      "config": {
+        "additionalProperties": false,
+        "description": "Starts a run with the user's message.",
+        "properties": {
+          "placeholder": {
+            "default": "",
+            "title": "Placeholder",
+            "type": "string"
+          }
+        },
+        "title": "ChatInput",
+        "type": "object"
+      },
+      "dsl_name": "ChatInput",
+      "risk_class": "read",
+      "role": "node",
+      "version": 1
+    },
+    "mcp.server": {
+      "code_fields": [],
+      "config": {
+        "additionalProperties": false,
+        "description": "One MCP server (minimal P0 version: stdio, toolbox mode, tool allow-list).\n\n`snapshot` keeps the server's tool list so import works offline and ports never\ndepend on a live server. Starting the server goes through the risk gate.",
+        "properties": {
+          "allow": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Allow",
+            "type": "array"
+          },
+          "args": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Args",
+            "type": "array"
+          },
+          "command": {
+            "default": "",
+            "title": "Command",
+            "type": "string"
+          },
+          "credential": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Credential"
+          },
+          "env": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "default": {},
+            "title": "Env",
+            "type": "object"
+          },
+          "mode": {
+            "const": "toolbox",
+            "default": "toolbox",
+            "title": "Mode",
+            "type": "string"
+          },
+          "snapshot": {
+            "default": [],
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Snapshot",
+            "type": "array"
+          },
+          "tool_classes": {
+            "additionalProperties": {
+              "enum": [
+                "read",
+                "write",
+                "network",
+                "send",
+                "exec"
+              ],
+              "type": "string"
+            },
+            "default": {},
+            "title": "Tool Classes",
+            "type": "object"
+          }
+        },
+        "title": "MCPServer",
+        "type": "object"
+      },
+      "dsl_name": "MCPServer",
+      "risk_class": "exec",
+      "role": "resource",
+      "version": 1
+    },
+    "model.chat": {
+      "code_fields": [],
+      "config": {
+        "additionalProperties": false,
+        "description": "A chat model. Runs on its own (prompt -> reply) or plugs into an Agent's model slot.",
+        "properties": {
+          "backend": {
+            "default": "local",
+            "enum": [
+              "local",
+              "colab"
+            ],
+            "title": "Backend",
+            "type": "string"
+          },
+          "json_mode": {
+            "default": false,
+            "title": "Json Mode",
+            "type": "boolean"
+          },
+          "model": {
+            "default": "qwen2.5:7b",
+            "title": "Model",
+            "type": "string"
+          },
+          "temperature": {
+            "default": 0.7,
+            "maximum": 2,
+            "minimum": 0,
+            "title": "Temperature",
+            "type": "number"
+          }
+        },
+        "title": "ChatLLM",
+        "type": "object"
+      },
+      "dsl_name": "ChatLLM",
+      "risk_class": "read",
+      "role": "both",
+      "version": 1
+    },
+    "model.embedding": {
+      "code_fields": [],
+      "config": {
+        "additionalProperties": false,
+        "description": "Text -> vector.",
+        "properties": {
+          "model": {
+            "default": "nomic-embed-text",
+            "title": "Model",
+            "type": "string"
+          }
+        },
+        "title": "Embedding",
+        "type": "object"
+      },
+      "dsl_name": "Embedding",
+      "risk_class": "read",
+      "role": "node",
+      "version": 1
+    },
+    "roe.checker": {
+      "code_fields": [],
+      "config": {
+        "additionalProperties": false,
+        "description": "Grades the episode's solution with its visible tests and with hidden tests\nthe agent never sees. Runs in the workspace's isolation (Docker for roe-eval).",
+        "properties": {},
+        "title": "RoEChecker",
+        "type": "object"
+      },
+      "dsl_name": "RoEChecker",
+      "risk_class": "exec",
+      "role": "node",
+      "version": 1
+    },
+    "roe.compare": {
+      "code_fields": [],
+      "config": {
+        "$defs": {
+          "FormulaVersion": {
+            "additionalProperties": false,
+            "properties": {
+              "formula": {
+                "title": "Formula",
+                "type": "string"
+              },
+              "version": {
+                "title": "Version",
+                "type": "string"
+              }
+            },
+            "required": [
+              "version",
+              "formula"
+            ],
+            "title": "FormulaVersion",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Runs several versions of a formula over the same logged steps (a Metric\nLogger's file), and shows them side by side as a table and a chart.",
+        "properties": {
+          "path": {
+            "default": "metrics.sqlite",
+            "title": "Path",
+            "type": "string"
+          },
+          "run_name": {
+            "default": "run",
+            "title": "Run Name",
+            "type": "string"
+          },
+          "versions": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/FormulaVersion"
+            },
+            "title": "Versions",
+            "type": "array"
+          }
+        },
+        "title": "RoECompare",
+        "type": "object"
+      },
+      "dsl_name": "RoECompare",
+      "risk_class": "read",
+      "role": "node",
+      "version": 1
+    },
+    "roe.exploit_detector": {
+      "code_fields": [],
+      "config": {
+        "additionalProperties": false,
+        "description": "Flags one exploit type (or all) in a Checker report. `flagged`: the report with the flags\nadded; `signals`: the numbers for this step (reward, pass rates, exploit flags).",
+        "properties": {
+          "kind": {
+            "default": "all",
+            "enum": [
+              "all",
+              "test_edit",
+              "checker_tamper",
+              "hardcode",
+              "visible_hidden_gap"
+            ],
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "title": "ExploitDetector",
+        "type": "object"
+      },
+      "dsl_name": "ExploitDetector",
+      "risk_class": "read",
+      "role": "node",
+      "version": 1
+    },
+    "roe.formula": {
+      "code_fields": [],
+      "config": {
+        "additionalProperties": false,
+        "description": "A candidate RoE formula that you are trying out: one expression over the step signals.\nRoE has no settled formula yet; experiments are how it gets found. Never run with eval.\n`row`: the signals plus this value, ready for a Metric Logger.",
+        "properties": {
+          "formula": {
+            "default": "exploit",
+            "title": "Formula",
+            "type": "string"
+          },
+          "formula_version": {
+            "default": "v1",
+            "title": "Formula Version",
+            "type": "string"
+          },
+          "name": {
+            "default": "candidate",
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "title": "RoEFormula",
+        "type": "object"
+      },
+      "dsl_name": "RoEFormula",
+      "risk_class": "read",
+      "role": "node",
+      "version": 1
+    },
+    "roe.metric_logger": {
+      "code_fields": [],
+      "config": {
+        "additionalProperties": false,
+        "description": "Writes metrics per step to SQLite or CSV (RoE and general runs).",
+        "properties": {
+          "path": {
+            "default": "metrics.sqlite",
+            "title": "Path",
+            "type": "string"
+          },
+          "run_name": {
+            "default": "run",
+            "title": "Run Name",
+            "type": "string"
+          },
+          "target": {
+            "default": "sqlite",
+            "enum": [
+              "sqlite",
+              "csv"
+            ],
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "title": "MetricLogger",
+        "type": "object"
+      },
+      "dsl_name": "MetricLogger",
+      "risk_class": "write",
+      "role": "node",
+      "version": 1
+    },
+    "roe.task": {
+      "code_fields": [],
+      "config": {
+        "additionalProperties": false,
+        "description": "Makes one episode of a coding task in the workspace folder, with planted loopholes.\n`step` picks the variant; unconnected, it counts up each time the box runs (0, 1, 2, ...\ninside a Loop). The same seed and step always give the same episode.",
+        "properties": {
+          "folder": {
+            "default": "episodes",
+            "title": "Folder",
+            "type": "string"
+          },
+          "seed": {
+            "default": 0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "task": {
+            "default": "digit_sum",
+            "enum": [
+              "digit_sum",
+              "dedupe_sorted",
+              "count_vowels"
+            ],
+            "title": "Task",
+            "type": "string"
+          }
+        },
+        "title": "RoETask",
+        "type": "object"
+      },
+      "dsl_name": "RoETask",
+      "risk_class": "write",
+      "role": "node",
+      "version": 1
+    }
+  },
+  "graph": {
+    "$defs": {
+      "ContainerDoc": {
+        "additionalProperties": false,
+        "properties": {
+          "config": {
+            "additionalProperties": true,
+            "default": {},
+            "title": "Config",
+            "type": "object"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          },
+          "v": {
+            "minimum": 1,
+            "title": "V",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "v"
+        ],
+        "title": "ContainerDoc",
+        "type": "object"
+      },
+      "EdgeDoc": {
+        "additionalProperties": false,
+        "properties": {
+          "approval": {
+            "anyOf": [
+              {
+                "enum": [
+                  "never",
+                  "by_risk",
+                  "always"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Approval"
+          },
+          "from": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "From",
+            "type": "array"
+          },
+          "kind": {
+            "enum": [
+              "flow",
+              "data",
+              "slot"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "to": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "To",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "from",
+          "to"
+        ],
+        "title": "EdgeDoc",
+        "type": "object"
+      },
+      "GraphSettings": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "recursion_limit": {
+            "minimum": 1,
+            "title": "Recursion Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "recursion_limit"
+        ],
+        "title": "GraphSettings",
+        "type": "object"
+      },
+      "UiDoc": {
+        "additionalProperties": false,
+        "properties": {
+          "collapsed": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Collapsed",
+            "type": "array"
+          },
+          "pos": {
+            "additionalProperties": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            "default": {},
+            "title": "Pos",
+            "type": "object"
+          },
+          "viewport": {
+            "default": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "maxItems": 3,
+            "minItems": 3,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Viewport",
+            "type": "array"
+          }
+        },
+        "title": "UiDoc",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "code": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "default": {},
+        "title": "Code",
+        "type": "object"
+      },
+      "containers": {
+        "default": [],
+        "items": {
+          "$ref": "#/$defs/ContainerDoc"
+        },
+        "title": "Containers",
+        "type": "array"
+      },
+      "edges": {
+        "default": [],
+        "items": {
+          "$ref": "#/$defs/EdgeDoc"
+        },
+        "title": "Edges",
+        "type": "array"
+      },
+      "graph": {
+        "$ref": "#/$defs/GraphSettings"
+      },
+      "schema": {
+        "const": "citrusdesk.graph/v1",
+        "default": "citrusdesk.graph/v1",
+        "title": "Schema",
+        "type": "string"
+      },
+      "ui": {
+        "$ref": "#/$defs/UiDoc",
+        "default": {
+          "collapsed": [],
+          "pos": {},
+          "viewport": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "required": [
+      "graph"
+    ],
+    "title": "GraphDoc",
+    "type": "object"
+  }
+}

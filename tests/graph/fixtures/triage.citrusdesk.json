@@ -1,0 +1,21 @@
+{"schema":"citrusdesk.graph/v1","graph":{"id":"triage","recursion_limit":50},
+ "containers":[
+  {"id":"llm1","type":"model.chat","v":1,"config":{"temperature":0.2}},
+  {"id":"fs","type":"data.file_read","v":1,"config":{}},
+  {"id":"agent1","type":"agent","v":1,"config":{"system_prompt":"Sort \"mail\"\nplease ✓"}},
+  {"id":"route","type":"flow.router","v":1,"config":{"code":"pick","branches":[{"id":"b_spam","label":"Spam"}]}},
+  {"id":"inp","type":"io.chat_input","v":1,"config":{}},
+  {"id":"view","type":"debug.output_viewer","v":1,"config":{}}],
+ "edges":[
+  {"kind":"slot","from":["llm1","model"],"to":["agent1","model"]},
+  {"kind":"slot","from":["fs","tools"],"to":["agent1","tools"],"approval":"by_risk"},
+  {"kind":"flow","from":["__start__","out"],"to":["inp","in"]},
+  {"kind":"flow","from":["inp","out"],"to":["agent1","in"]},
+  {"kind":"data","from":["inp","message"],"to":["agent1","input"]},
+  {"kind":"flow","from":["agent1","out"],"to":["route","in"]},
+  {"kind":"data","from":["agent1","output"],"to":["route","value"]},
+  {"kind":"flow","from":["route","b_spam"],"to":["__end__","in"]},
+  {"kind":"flow","from":["route","default"],"to":["view","in"]},
+  {"kind":"data","from":["agent1","output"],"to":["view","value"]}],
+ "code":{"pick":"def pick(value):\n    # spam check\n    return 'b_spam' if 'win' in value else 'default'  # end"},
+ "ui":{"pos":{"agent1":[320,80]},"collapsed":[],"viewport":[0,0,1]}}
