@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { diagnostic, labelCatalog } from "./labels.js";
 import { Research } from "./research/Research.jsx";
 import { Home } from "./Home.jsx";
+import { Logo } from "./Logo.jsx";
 import { SandboxSwitch } from "./SandboxSwitch.jsx";
 import { Canvas } from "./canvas/Canvas.jsx";
 import { advance, empty, Clock, Monitor } from "./Run.jsx";
@@ -215,6 +216,7 @@ export default function App() {
     <div className="app">
       <div className="surface" inert={!!(form || history || pending.length || destination!==null)}>
       <header>
+        <Logo />
         <h1>CitrusDesk</h1>
         {dirty ? <strong className="attention">Unsaved</strong> : !ws && <span className="muted">v{version}</span>}
         {workspaces.length > 0 && (

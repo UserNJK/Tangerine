@@ -29,8 +29,9 @@ cli_a = Analysis([str(root / "packaging" / "cli_entry.py")], pathex=[str(root)],
 gui_pyz = PYZ(gui_a.pure)
 cli_pyz = PYZ(cli_a.pure)
 
-gui_exe = EXE(gui_pyz, gui_a.scripts, exclude_binaries=True, name="CitrusDesk", console=False)
-cli_exe = EXE(cli_pyz, cli_a.scripts, exclude_binaries=True, name="citrusdesk-cli", console=True)
+icon = str(root / "packaging" / "citrusdesk.ico")  # Windows also uses the exe's icon for the app window
+gui_exe = EXE(gui_pyz, gui_a.scripts, exclude_binaries=True, name="CitrusDesk", console=False, icon=icon)
+cli_exe = EXE(cli_pyz, cli_a.scripts, exclude_binaries=True, name="citrusdesk-cli", console=True, icon=icon)
 
 COLLECT(
     gui_exe, gui_a.binaries, gui_a.datas,

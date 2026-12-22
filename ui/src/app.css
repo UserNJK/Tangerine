@@ -153,6 +153,7 @@ header [role=status] {max-width:100%}
 .fruits .workspace {align-content: start}
 .workspace strong {display: flex; align-items: center; gap: .5rem}
 .fruit {flex: none; vertical-align: middle}
+.logo {flex: none; margin-right: -.3rem}
 .wsform summary {cursor: pointer; margin: .8rem 0}
 .wsform .folder {display: flex; align-items: center; gap: .8rem; margin: .8rem 0}
 .wsform .folder code {overflow-wrap: anywhere}
