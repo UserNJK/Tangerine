@@ -47,3 +47,9 @@ graphify-out/
 # OS
 Thumbs.db
 .DS_Store
+
+# Logo and symbol files, and Windows shortcuts. The build needs only packaging/citrusdesk.ico.
+/brand/
+*.ico
+*.lnk
+!/packaging/citrusdesk.ico

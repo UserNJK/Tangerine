@@ -1,4 +1,4 @@
-// The CitrusDesk icon, the same drawing as packaging/citrusdesk.svg.
+// The CitrusDesk icon, the same drawing as packaging/citrusdesk.ico.
 export function Logo({ size = 28 }) {
   return <svg className="logo" width={size} height={size} viewBox="0 0 512 512" aria-hidden="true">
     <rect x="16" y="16" width="480" height="480" rx="112" fill="#F07C12"/>
